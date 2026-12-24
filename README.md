@@ -1,6 +1,6 @@
 # Lahore Air Quality Watch
 
-This site shows measured PM2.5 for Pakistani places that have monitors. It includes Lahore charts, city comparisons, and a day-ahead forecast scored on later hours.
+This site shows measured PM2.5 for Pakistani places that have monitors. When a person opens the page, it also loads the latest reported outdoor PM2.5 from AirGradient’s public Pakistan export. It includes Lahore charts, city comparisons, and a day-ahead forecast scored on later hours.
 
 Built by Hafiz Haider Ali ([@Haider7800](https://github.com/Haider7800)), BS AI student and AI Engineer.
 
@@ -12,6 +12,7 @@ Lahore’s fine-particle pollution changes by hour and by season. Many Pakistani
 
 ## What the app shows
 
+- The latest reported PM2.5 from each monitor in AirGradient’s public Pakistan export, with the measurement time and the time the page fetched the data. These are the latest reported readings, not a continuous second-by-second stream. The page refreshes that list every five minutes while it stays open.
 - A searchable list and map of every monitor in this extract: 507 stations in 77 places.
 - Lahore daily PM2.5, monthly means, hour-of-day pattern, and season pattern.
 - Lahore, Karachi, and Islamabad reference monitors on the days all three have a complete daily mean.
@@ -84,7 +85,7 @@ npm install
 npm run dev
 ```
 
-The site reads the JSON files already in `public/data`. To rebuild those files from the archive:
+The historical charts read the JSON files already in `public/data`. The latest-readings panel calls `/api/latest-pm25`, which fetches AirGradient’s public Pakistan CSV on the server and returns the reported values. `npm run dev` and `npm run preview` serve that same path locally. To rebuild the historical JSON files from the archive:
 
 ```bash
 python3 scripts/discover_pakistan.py
@@ -102,7 +103,7 @@ npm run build
 
 ## Vercel
 
-This is a static Vite site. Use these settings:
+This is a Vite site with one serverless function. Use these settings:
 
 - Framework preset: Vite
 - Install command: `npm install`
@@ -110,7 +111,9 @@ This is a static Vite site. Use these settings:
 - Output directory: `dist`
 - Root directory: repository root
 
-`vercel.json` sets the same framework, install, build, and output values. The committed JSON in `public/data` is copied into the build, so the site does not need the raw archive or a server.
+`vercel.json` sets the same framework, install, build, and output values. The committed JSON in `public/data` is copied into the build, so the historical charts do not need the raw archive. Opening the page also calls `/api/latest-pm25`. That function fetches [AirGradient’s public Pakistan CSV](https://www.airgradient.com/api/air-quality/export?path=%2Fmap%2Fpakistan) because the export does not send a CORS header that would let the browser download it directly. The function returns only reported, licensed PM2.5 rows. It does not estimate a value for a place with no monitor.
+
+If the live Vercel project is connected to this GitHub repository, a merge to `main` deploys the new page and function. If the project was uploaded without a Git connection, the live site stays on the previous static snapshot until someone redeploys.
 
 ## Limitations
 
@@ -121,10 +124,11 @@ This is a static Vite site. Use these settings:
 - Eleven older stations remain in the archive, but their Explorer pages returned 404, so provider and licence are not listed.
 - The forecast is for the Lahore reference monitor only. It is not a forecast for every town.
 - Readings are preliminary archive values. They are not an official advisory.
+- The latest-readings panel shows AirGradient’s latest validated outdoor PM2.5 for monitors that reported within six hours. Those monitors are mostly low-cost sensors, they are not the same list as the OpenAQ archive extract, and a missing monitor is not filled in. AirGradient rows that list CC BY-SA 4.0, and SensorCommunity rows that list DbCL v1.0, keep those licences. Attribution: Data provided by [AirGradient](https://www.airgradient.com).
 
 ## Licence
 
-Code is MIT licensed. See [LICENSE](LICENSE). Measurement licences stay with the providers listed in [DATASETS.md](DATASETS.md).
+Code is MIT licensed. See [LICENSE](LICENSE). Measurement licences stay with the providers listed in [DATASETS.md](DATASETS.md). Latest reported readings keep the licence named on each AirGradient export row.
 
 ## Topics
 

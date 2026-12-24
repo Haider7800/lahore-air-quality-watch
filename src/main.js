@@ -1,4 +1,5 @@
 import Chart from "chart.js/auto";
+import { startLivePanel } from "./live.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const COLORS = {
@@ -553,7 +554,8 @@ function renderMethods(summary) {
     <p>The OpenAQ v3 API returned HTTP 401 without an API key. Measurements were downloaded from the public OpenAQ S3 archive on ${summary.collected_at_utc_date}. The Lahore reference series is location 8664, ${lahore.source_files.toLocaleString("en-US")} daily files, ${lahore.audit.raw_rows.toLocaleString("en-US")} raw rows.</p>
     <p>Cleaning keeps a row only when the timestamp and value parse, and the value is zero or positive. Negative values, including the −999 missing-data sentinel used by these feeds, are removed. Lahore lost ${lahore.audit.dropped_negative_or_sentinel.toLocaleString("en-US")} such rows. Hourly values are the mean of raw readings inside each Asia/Karachi hour. A daily mean is used only when at least 18 valid hours are present.</p>
     <p>The Lahore, Karachi, and Islamabad comparison uses reference monitors 8664, 8156, and 8634. Shared-day statistics use dates where all three cities have a complete daily mean. Other monitors, including low-cost sensors, stay in the location browser and are labelled by instrument class.</p>
-    <p>The forecast never trains on the test hours. Features are built on a continuous hourly clock, so a lag cannot jump across a gap. The trailing 24-hour mean includes the current hour. Every figure on this page is read from the JSON files produced by that pipeline.</p>
+    <p>The forecast never trains on the test hours. Features are built on a continuous hourly clock, so a lag cannot jump across a gap. The trailing 24-hour mean includes the current hour. The historical charts and coverage table are read from the JSON files produced by that pipeline.</p>
+    <p>When the page opens, a same-origin request loads AirGradient’s public Pakistan CSV of the latest validated outdoor PM2.5 reading per reporting monitor. The browser does not call AirGradient directly, because that export does not allow cross-origin browser requests. Those live rows are shown as reported. They are not mixed into the historical daily charts, and they are not used to estimate a value for a place with no monitor. If the live request fails, the historical snapshot stays on the page.</p>
     <p>${summary.rules.who_note}</p>
   `;
 }
@@ -577,6 +579,7 @@ function fillHealthTable() {
 }
 
 async function main() {
+  startLivePanel();
   const [summary, chartData, locationRows, outline] = await Promise.all([
     loadJson("/data/summary.json"),
     loadJson("/data/charts.json"),
