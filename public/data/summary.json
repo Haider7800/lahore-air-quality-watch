@@ -1,0 +1,2537 @@
+{
+  "app": "Lahore Air Quality Watch",
+  "author": {
+    "name": "Hafiz Haider Ali",
+    "github": "Haider7800",
+    "role": "BS AI student, AI Engineer"
+  },
+  "collected_at_utc_date": "2026-12-23",
+  "coverage": {
+    "stations_with_pm25": 507,
+    "places_with_monitors": 77,
+    "places": [
+      "Abbottabad",
+      "Arifwala",
+      "Attock",
+      "Bahawalnagar",
+      "Bahawalpur",
+      "Bhakkar",
+      "Burewala",
+      "Chakbeli Khan",
+      "Chakwal",
+      "Chiniot",
+      "Daska",
+      "Dera Ghazi Khan",
+      "Dunyapur",
+      "Faisalabad",
+      "Gadap",
+      "Gilgit",
+      "Gujranwala",
+      "Gujrat",
+      "Gwadar",
+      "Hyderabad",
+      "Isa Khel",
+      "Islamabad",
+      "Jauharabad",
+      "Jhang",
+      "Jhelum",
+      "Kahuta",
+      "Karachi",
+      "Kasur",
+      "Khairpur",
+      "Khanewal",
+      "Khanpur",
+      "Kharian",
+      "Kot Addu",
+      "Lahore",
+      "Larkana",
+      "Layyah",
+      "Lodhran",
+      "Loralai",
+      "Malir",
+      "Mandi Bahauddin",
+      "Mansehra",
+      "Mingora",
+      "Mirpur Khas",
+      "Mithi",
+      "Multan",
+      "Murree",
+      "Muzaffarabad",
+      "Muzaffargarh",
+      "Nankana Sahib",
+      "Narowal",
+      "Nawabshah",
+      "Okara",
+      "Pakpattan",
+      "Pasrur",
+      "Pattoki",
+      "Peshawar",
+      "Pindi Bhattian",
+      "Pirmahal",
+      "Quetta",
+      "Rahim Yar Khan",
+      "Raiwind",
+      "Rawalakot",
+      "Rawalpindi",
+      "Rojhan",
+      "Sadiqabad",
+      "Sahiwal",
+      "Sambrial",
+      "Sargodha",
+      "Sehwan",
+      "Sheikhupura",
+      "Shikarpur",
+      "Sialkot",
+      "Skardu",
+      "Sukkur",
+      "Taxila",
+      "Vehari",
+      "Zafarwal"
+    ],
+    "skipped_location_ids": [],
+    "note": "Only places with downloaded monitor measurements are shown. Cities, towns, and villages without a monitor in this archive are not given estimated readings."
+  },
+  "source": {
+    "primary": "OpenAQ public S3 archive",
+    "archive_url": "https://registry.opendata.aws/openaq/",
+    "docs_url": "https://docs.openaq.org/aws/about",
+    "api_note": "OpenAQ API v3 returned HTTP 401 without an API key, so measurements were taken from the public archive instead.",
+    "boundary_note": "Candidate coordinates were checked against a Pakistan outline. Five Karachi coastal stations sit just outside the geoBoundaries outline and were kept because the downloaded files name Karachi and the coordinates are on the Karachi coast."
+  },
+  "rules": {
+    "negative_and_sentinel_removed": true,
+    "daily_mean_requires_hours": 18,
+    "spike_threshold_ugm3": 150.0,
+    "timezone": "Asia/Karachi",
+    "who_24h_guideline_ugm3": 15,
+    "who_note": "WHO 2021 24-hour PM2.5 guideline is 15 \u00b5g/m\u00b3, defined as the 99th percentile of daily means, about 3 to 4 exceedance days a year. It is not a limit that every day must meet."
+  },
+  "lahore_reference": {
+    "location_id": 8664,
+    "summary": {
+      "hourly_rows": 36409,
+      "first_hour_local": "2019-05-23T03:00:00+05:00",
+      "last_hour_local": "2025-02-18T18:00:00+05:00",
+      "daily_rows": 1698,
+      "complete_days": 1466,
+      "mean_hourly_ugm3": 129.83,
+      "median_hourly_ugm3": 81.3,
+      "mean_complete_day_ugm3": 130.92,
+      "median_complete_day_ugm3": 91.78,
+      "max_hourly_ugm3": 974.0,
+      "hours_at_or_above_150": 11106
+    },
+    "peak_hour": {
+      "hour": 7,
+      "n": 1528,
+      "median": 111.0,
+      "mean": 154.07,
+      "p25": 56.0,
+      "p75": 216.0
+    },
+    "peak_month": {
+      "month": 12,
+      "n_days": 138,
+      "median": 257.67,
+      "mean": 267.84,
+      "p25": 201.03,
+      "p75": 331.18
+    },
+    "audit": {
+      "raw_rows": 44516,
+      "dropped_missing_value_or_time": 0,
+      "dropped_negative_or_sentinel": 8107,
+      "dropped_duplicate_sensor_timestamps": 0,
+      "clean_rows": 36409
+    },
+    "source_files": 1909,
+    "latest_complete_day": {
+      "date": "2025-02-17",
+      "mean": 140.17,
+      "hours": 24
+    },
+    "health_band": {
+      "category": "Very unhealthy",
+      "low": 125.5,
+      "high": 225.4,
+      "note": "Health alert: everyone may experience more serious health effects.",
+      "value_ugm3": 140.17
+    }
+  },
+  "reference_overlap": {
+    "n_days": 838,
+    "first": "2019-05-23",
+    "last": "2025-02-16",
+    "cities": {
+      "Lahore": {
+        "mean_of_daily_means": 117.36,
+        "median_of_daily_means": 82.23
+      },
+      "Karachi": {
+        "mean_of_daily_means": 47.09,
+        "median_of_daily_means": 32.44
+      },
+      "Islamabad": {
+        "mean_of_daily_means": 47.97,
+        "median_of_daily_means": 37.89
+      }
+    }
+  },
+  "forecast": {
+    "primary_horizon_hours": 24,
+    "primary_reason": "A 24-hour horizon is the watch question: what will tomorrow's same hour look like? Next-hour persistence is already a strong baseline, so the day-ahead score is the harder and more useful test.",
+    "spike_definition": {
+      "threshold_ugm3": 150.0,
+      "note": "An hour is labelled a spike when measured PM2.5 is at least 150 \u00b5g/m\u00b3. This is an operational watch threshold used for evaluation, not an official advisory."
+    },
+    "day_ahead": {
+      "selected_lambda": 100.0,
+      "split": {
+        "lambda_selection_train": "target hour before 2023-01-01 Asia/Karachi",
+        "lambda_selection_validation": "target hour in calendar year 2023",
+        "refit": "target hour before 2024-01-01 Asia/Karachi",
+        "test": "target hour on or after 2024-01-01 Asia/Karachi",
+        "train_rows_for_lambda": 15491,
+        "validation_rows": 5051,
+        "refit_rows": 20542,
+        "test_rows": 4953,
+        "test_first": "2024-01-01T00:00:00+05:00",
+        "test_last": "2025-02-18T18:00:00+05:00"
+      },
+      "test_metrics": {
+        "ridge": {
+          "n": 4953,
+          "mae": 54.147,
+          "rmse": 83.755,
+          "r2": 0.5955,
+          "bias": -2.519
+        },
+        "persistence": {
+          "n": 4953,
+          "mae": 60.985,
+          "rmse": 97.802,
+          "r2": 0.4484,
+          "bias": 0.272
+        },
+        "seasonal_naive_same_hour_yesterday": {
+          "n": 4953,
+          "mae": 60.985,
+          "rmse": 97.802,
+          "r2": 0.4484,
+          "bias": 0.272
+        },
+        "month_hour_climatology": {
+          "n": 4953,
+          "mae": 66.769,
+          "rmse": 106.151,
+          "r2": 0.3502,
+          "bias": -39.953
+        },
+        "mae_skill_vs_persistence": 0.1121,
+        "mae_skill_vs_climatology": 0.189
+      },
+      "spike_metrics": {
+        "ridge_forecast_ge_threshold": {
+          "n": 4953,
+          "positives": 2306,
+          "tp": 2079,
+          "fp": 409,
+          "fn": 227,
+          "tn": 2238,
+          "precision": 0.8356,
+          "recall": 0.9016,
+          "f1": 0.8673
+        },
+        "persistence_current_hour_ge_threshold": {
+          "n": 4953,
+          "positives": 2306,
+          "tp": 1931,
+          "fp": 321,
+          "fn": 375,
+          "tn": 2326,
+          "precision": 0.8575,
+          "recall": 0.8374,
+          "f1": 0.8473
+        }
+      }
+    },
+    "next_hour": {
+      "selected_lambda": 100.0,
+      "split": {
+        "lambda_selection_train": "target hour before 2023-01-01 Asia/Karachi",
+        "lambda_selection_validation": "target hour in calendar year 2023",
+        "refit": "target hour before 2024-01-01 Asia/Karachi",
+        "test": "target hour on or after 2024-01-01 Asia/Karachi",
+        "train_rows_for_lambda": 16517,
+        "validation_rows": 5322,
+        "refit_rows": 21839,
+        "test_rows": 5066,
+        "test_first": "2024-01-01T12:00:00+05:00",
+        "test_last": "2025-02-18T10:00:00+05:00"
+      },
+      "test_metrics": {
+        "ridge": {
+          "n": 5066,
+          "mae": 23.502,
+          "rmse": 38.629,
+          "r2": 0.9154,
+          "bias": -0.303
+        },
+        "persistence": {
+          "n": 5066,
+          "mae": 23.553,
+          "rmse": 40.429,
+          "r2": 0.9073,
+          "bias": -0.076
+        },
+        "seasonal_naive_same_hour_yesterday": {
+          "n": 5066,
+          "mae": 63.38,
+          "rmse": 102.307,
+          "r2": 0.4067,
+          "bias": 1.956
+        },
+        "month_hour_climatology": {
+          "n": 5066,
+          "mae": 67.071,
+          "rmse": 106.53,
+          "r2": 0.3567,
+          "bias": -41.356
+        },
+        "mae_skill_vs_persistence": 0.0022,
+        "mae_skill_vs_climatology": 0.6496
+      },
+      "spike_metrics": {
+        "ridge_forecast_ge_threshold": {
+          "n": 5066,
+          "positives": 2300,
+          "tp": 2185,
+          "fp": 154,
+          "fn": 115,
+          "tn": 2612,
+          "precision": 0.9342,
+          "recall": 0.95,
+          "f1": 0.942
+        },
+        "persistence_current_hour_ge_threshold": {
+          "n": 5066,
+          "positives": 2300,
+          "tp": 2153,
+          "fp": 143,
+          "fn": 147,
+          "tn": 2623,
+          "precision": 0.9377,
+          "recall": 0.9361,
+          "f1": 0.9369
+        }
+      }
+    }
+  },
+  "place_patterns": [
+    {
+      "place": "Bahawalpur",
+      "stations": [
+        {
+          "location_id": 4791923,
+          "name": "Commissioner Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 159.53,
+          "winter_days": 83,
+          "monsoon_median": 22.24,
+          "monsoon_days": 65,
+          "winter_minus_monsoon": 137.29
+        },
+        {
+          "location_id": 4792428,
+          "name": "District council Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 159.04,
+          "winter_days": 48,
+          "monsoon_median": 28.98,
+          "monsoon_days": 108,
+          "winter_minus_monsoon": 130.06
+        },
+        {
+          "location_id": 4803719,
+          "name": "Excise and Taxation Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 192.93,
+          "winter_days": 63,
+          "monsoon_median": 26.63,
+          "monsoon_days": 82,
+          "winter_minus_monsoon": 166.3
+        },
+        {
+          "location_id": 4802178,
+          "name": "Forest Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 18.23,
+          "winter_days": 60,
+          "monsoon_median": 0.02,
+          "monsoon_days": 94,
+          "winter_minus_monsoon": 18.21
+        },
+        {
+          "location_id": 4782810,
+          "name": "House#E/21 B,Khayaban Ali Housing scheme ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 174.92,
+          "winter_days": 80,
+          "monsoon_median": 26.1,
+          "monsoon_days": 132,
+          "winter_minus_monsoon": 148.82
+        },
+        {
+          "location_id": 5311872,
+          "name": "Islamia Colony ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 173.17,
+          "winter_days": 92,
+          "monsoon_median": 24.31,
+          "monsoon_days": 30,
+          "winter_minus_monsoon": 148.86
+        },
+        {
+          "location_id": 4816826,
+          "name": "Khakwani colony near Darbar Mahel",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 199.28,
+          "winter_days": 36,
+          "monsoon_median": 30.14,
+          "monsoon_days": 38,
+          "winter_minus_monsoon": 169.14
+        },
+        {
+          "location_id": 4804768,
+          "name": "Municipal Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 188.08,
+          "winter_days": 54,
+          "monsoon_median": 28.37,
+          "monsoon_days": 54,
+          "winter_minus_monsoon": 159.71
+        },
+        {
+          "location_id": 4814172,
+          "name": "Naqash febrics, Melaad Chock",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 226.0,
+          "winter_days": 57,
+          "monsoon_median": 28.79,
+          "monsoon_days": 52,
+          "winter_minus_monsoon": 197.21
+        },
+        {
+          "location_id": 4790880,
+          "name": "PHA Bahawalpur",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 160.69,
+          "winter_days": 68,
+          "monsoon_median": 24.71,
+          "monsoon_days": 173,
+          "winter_minus_monsoon": 135.98
+        },
+        {
+          "location_id": 4804766,
+          "name": "Public health engineering department",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 175.78,
+          "winter_days": 59,
+          "monsoon_median": 25.85,
+          "monsoon_days": 183,
+          "winter_minus_monsoon": 149.93
+        },
+        {
+          "location_id": 4805270,
+          "name": "Punjab Small Industries Corporation",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 162.14,
+          "winter_days": 70,
+          "monsoon_median": 31.4,
+          "monsoon_days": 158,
+          "winter_minus_monsoon": 130.74
+        },
+        {
+          "location_id": 6135292,
+          "name": "Quaid-e-Azam Solar Power 100MWp",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 98.1,
+          "winter_days": 107,
+          "monsoon_median": 31.6,
+          "monsoon_days": 113,
+          "winter_minus_monsoon": 66.5
+        },
+        {
+          "location_id": 4793474,
+          "name": "Wheat Section RARI office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 166.93,
+          "winter_days": 88,
+          "monsoon_median": 25.58,
+          "monsoon_days": 190,
+          "winter_minus_monsoon": 141.35
+        },
+        {
+          "location_id": 4814248,
+          "name": "Yousaf Garden near Qatalmara Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 192.5,
+          "winter_days": 59,
+          "monsoon_median": 34.75,
+          "monsoon_days": 104,
+          "winter_minus_monsoon": 157.75
+        }
+      ]
+    },
+    {
+      "place": "Chakbeli Khan",
+      "stations": [
+        {
+          "location_id": 6135322,
+          "name": "Chakbeli Khan, Rawalpindi",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 61.93,
+          "winter_days": 61,
+          "monsoon_median": 21.99,
+          "monsoon_days": 107,
+          "winter_minus_monsoon": 39.94
+        }
+      ]
+    },
+    {
+      "place": "Daska",
+      "stations": [
+        {
+          "location_id": 4801603,
+          "name": "Ac Office Daska",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 200.37,
+          "winter_days": 41,
+          "monsoon_median": 44.96,
+          "monsoon_days": 48,
+          "winter_minus_monsoon": 155.41
+        }
+      ]
+    },
+    {
+      "place": "Dera Ghazi Khan",
+      "stations": [
+        {
+          "location_id": 6135973,
+          "name": "Divisional Public School and College, DG Khan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 213.38,
+          "winter_days": 56,
+          "monsoon_median": 35.37,
+          "monsoon_days": 65,
+          "winter_minus_monsoon": 178.01
+        }
+      ]
+    },
+    {
+      "place": "Faisalabad",
+      "stations": [
+        {
+          "location_id": 4837166,
+          "name": "Amin town",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 208.36,
+          "winter_days": 56,
+          "monsoon_median": 46.65,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 161.71
+        },
+        {
+          "location_id": 4854007,
+          "name": "Ayub Agriculture Research Institute",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 204.86,
+          "winter_days": 80,
+          "monsoon_median": 48.46,
+          "monsoon_days": 56,
+          "winter_minus_monsoon": 156.4
+        },
+        {
+          "location_id": 4837114,
+          "name": "FDA-01",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 197.83,
+          "winter_days": 55,
+          "monsoon_median": 60.51,
+          "monsoon_days": 71,
+          "winter_minus_monsoon": 137.32
+        },
+        {
+          "location_id": 4847175,
+          "name": "FDA-02",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 208.22,
+          "winter_days": 49,
+          "monsoon_median": 69.69,
+          "monsoon_days": 138,
+          "winter_minus_monsoon": 138.53
+        },
+        {
+          "location_id": 4866055,
+          "name": "Faisalabad Chamber of Commerce ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 186.67,
+          "winter_days": 81,
+          "monsoon_median": 47.07,
+          "monsoon_days": 133,
+          "winter_minus_monsoon": 139.6
+        },
+        {
+          "location_id": 4876581,
+          "name": "GC Women University ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 223.01,
+          "winter_days": 66,
+          "monsoon_median": 51.46,
+          "monsoon_days": 103,
+          "winter_minus_monsoon": 171.55
+        },
+        {
+          "location_id": 4848174,
+          "name": "GC university",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 242.09,
+          "winter_days": 70,
+          "monsoon_median": 59.77,
+          "monsoon_days": 133,
+          "winter_minus_monsoon": 182.32
+        },
+        {
+          "location_id": 4845647,
+          "name": "K-Block Gulistan colony",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 236.68,
+          "winter_days": 84,
+          "monsoon_median": 48.4,
+          "monsoon_days": 213,
+          "winter_minus_monsoon": 188.28
+        },
+        {
+          "location_id": 4867094,
+          "name": "NFC Institute of Engineering ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 234.7,
+          "winter_days": 89,
+          "monsoon_median": 49.95,
+          "monsoon_days": 164,
+          "winter_minus_monsoon": 184.75
+        },
+        {
+          "location_id": 4834565,
+          "name": "Naimat colony",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 217.63,
+          "winter_days": 44,
+          "monsoon_median": 51.89,
+          "monsoon_days": 185,
+          "winter_minus_monsoon": 165.74
+        },
+        {
+          "location_id": 4854008,
+          "name": "Punjab Food Authority",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 163.99,
+          "winter_days": 69,
+          "monsoon_median": 41.85,
+          "monsoon_days": 178,
+          "winter_minus_monsoon": 122.14
+        },
+        {
+          "location_id": 4854514,
+          "name": "Riphah International University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 233.73,
+          "winter_days": 74,
+          "monsoon_median": 41.67,
+          "monsoon_days": 166,
+          "winter_minus_monsoon": 192.06
+        },
+        {
+          "location_id": 4865063,
+          "name": "University of Agriculture ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 193.47,
+          "winter_days": 42,
+          "monsoon_median": 41.38,
+          "monsoon_days": 149,
+          "winter_minus_monsoon": 152.09
+        },
+        {
+          "location_id": 6098527,
+          "name": "WWF-01 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 214.76,
+          "winter_days": 97,
+          "monsoon_median": 45.64,
+          "monsoon_days": 120,
+          "winter_minus_monsoon": 169.12
+        },
+        {
+          "location_id": 6101815,
+          "name": "WWF-02 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 208.83,
+          "winter_days": 89,
+          "monsoon_median": 48.45,
+          "monsoon_days": 102,
+          "winter_minus_monsoon": 160.38
+        },
+        {
+          "location_id": 6098269,
+          "name": "WWF-03 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 126.99,
+          "winter_days": 69,
+          "monsoon_median": 34.34,
+          "monsoon_days": 107,
+          "winter_minus_monsoon": 92.65
+        },
+        {
+          "location_id": 6098490,
+          "name": "WWF-04 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 239.92,
+          "winter_days": 85,
+          "monsoon_median": 48.17,
+          "monsoon_days": 118,
+          "winter_minus_monsoon": 191.75
+        },
+        {
+          "location_id": 6101816,
+          "name": "WWF-05 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 212.53,
+          "winter_days": 83,
+          "monsoon_median": 58.83,
+          "monsoon_days": 98,
+          "winter_minus_monsoon": 153.7
+        },
+        {
+          "location_id": 6106468,
+          "name": "WWF-06 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 206.19,
+          "winter_days": 76,
+          "monsoon_median": 60.03,
+          "monsoon_days": 103,
+          "winter_minus_monsoon": 146.16
+        },
+        {
+          "location_id": 6122104,
+          "name": "WWF-07 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 218.54,
+          "winter_days": 64,
+          "monsoon_median": 58.57,
+          "monsoon_days": 99,
+          "winter_minus_monsoon": 159.97
+        },
+        {
+          "location_id": 6114241,
+          "name": "WWF-10 PU EpicAir",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 202.95,
+          "winter_days": 99,
+          "monsoon_median": 42.46,
+          "monsoon_days": 99,
+          "winter_minus_monsoon": 160.49
+        },
+        {
+          "location_id": 4877120,
+          "name": "people Colony, Small d Ground",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 89.54,
+          "winter_days": 72,
+          "monsoon_median": 34.81,
+          "monsoon_days": 169,
+          "winter_minus_monsoon": 54.73
+        }
+      ]
+    },
+    {
+      "place": "Gujranwala",
+      "stations": [
+        {
+          "location_id": 4854009,
+          "name": "Allama Iqbal Open University Grw",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 247.23,
+          "winter_days": 92,
+          "monsoon_median": 48.19,
+          "monsoon_days": 211,
+          "winter_minus_monsoon": 199.04
+        },
+        {
+          "location_id": 4846142,
+          "name": "Bureau Of Statistics, Punjab",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 187.99,
+          "winter_days": 72,
+          "monsoon_median": 50.05,
+          "monsoon_days": 116,
+          "winter_minus_monsoon": 137.94
+        },
+        {
+          "location_id": 4848175,
+          "name": "Commisioner Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 239.08,
+          "winter_days": 57,
+          "monsoon_median": 56.15,
+          "monsoon_days": 47,
+          "winter_minus_monsoon": 182.93
+        },
+        {
+          "location_id": 4847176,
+          "name": "GDA OFFICE",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 183.94,
+          "winter_days": 79,
+          "monsoon_median": 46.96,
+          "monsoon_days": 131,
+          "winter_minus_monsoon": 136.98
+        },
+        {
+          "location_id": 4837115,
+          "name": "Gift University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 148.12,
+          "winter_days": 85,
+          "monsoon_median": 45.46,
+          "monsoon_days": 169,
+          "winter_minus_monsoon": 102.66
+        },
+        {
+          "location_id": 6135303,
+          "name": "Gujranwala SFL",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 186.28,
+          "winter_days": 102,
+          "monsoon_median": 84.94,
+          "monsoon_days": 59,
+          "winter_minus_monsoon": 101.34
+        },
+        {
+          "location_id": 4854513,
+          "name": "IAS Grw",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 263.4,
+          "winter_days": 66,
+          "monsoon_median": 56.23,
+          "monsoon_days": 121,
+          "winter_minus_monsoon": 207.17
+        },
+        {
+          "location_id": 4855551,
+          "name": "MC Office Grw",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 250.08,
+          "winter_days": 55,
+          "monsoon_median": 60.77,
+          "monsoon_days": 156,
+          "winter_minus_monsoon": 189.31
+        },
+        {
+          "location_id": 4837165,
+          "name": "PHA , Gulshan Iqbal Park",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 178.87,
+          "winter_days": 84,
+          "monsoon_median": 52.96,
+          "monsoon_days": 93,
+          "winter_minus_monsoon": 125.91
+        },
+        {
+          "location_id": 4845646,
+          "name": "Wasa office Model Town",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 121.36,
+          "winter_days": 37,
+          "monsoon_median": 31.27,
+          "monsoon_days": 62,
+          "winter_minus_monsoon": 90.09
+        },
+        {
+          "location_id": 4855550,
+          "name": "university of punjab grw",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 195.18,
+          "winter_days": 38,
+          "monsoon_median": 55.01,
+          "monsoon_days": 85,
+          "winter_minus_monsoon": 140.17
+        }
+      ]
+    },
+    {
+      "place": "Gwadar",
+      "stations": [
+        {
+          "location_id": 6142023,
+          "name": "Deputy Commissioner Office, Gwadar",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 26.87,
+          "winter_days": 79,
+          "monsoon_median": 18.49,
+          "monsoon_days": 95,
+          "winter_minus_monsoon": 8.38
+        }
+      ]
+    },
+    {
+      "place": "Hyderabad",
+      "stations": [
+        {
+          "location_id": 6135361,
+          "name": "Dawlance Factory (URIL) Hyderabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 119.97,
+          "winter_days": 104,
+          "monsoon_median": 32.22,
+          "monsoon_days": 120,
+          "winter_minus_monsoon": 87.75
+        },
+        {
+          "location_id": 4889110,
+          "name": "G3 Engineering Consultancy, Hyderabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 62.32,
+          "winter_days": 83,
+          "monsoon_median": 20.88,
+          "monsoon_days": 197,
+          "winter_minus_monsoon": 41.44
+        },
+        {
+          "location_id": 4897485,
+          "name": "Talpur House, Latifabad, Hyderabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 127.03,
+          "winter_days": 54,
+          "monsoon_median": 24.15,
+          "monsoon_days": 144,
+          "winter_minus_monsoon": 102.88
+        }
+      ]
+    },
+    {
+      "place": "Islamabad",
+      "stations": [
+        {
+          "location_id": 5325356,
+          "name": "DC Office Sialkot",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 238.61,
+          "winter_days": 57,
+          "monsoon_median": 47.33,
+          "monsoon_days": 58,
+          "winter_minus_monsoon": 191.28
+        },
+        {
+          "location_id": 4616262,
+          "name": "District Health Authority",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 132.02,
+          "winter_days": 47,
+          "monsoon_median": 38.49,
+          "monsoon_days": 77,
+          "winter_minus_monsoon": 93.53
+        },
+        {
+          "location_id": 4568424,
+          "name": "E11/4 Sector Islamabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 97.78,
+          "winter_days": 95,
+          "monsoon_median": 32.78,
+          "monsoon_days": 243,
+          "winter_minus_monsoon": 65.0
+        },
+        {
+          "location_id": 4515644,
+          "name": "F-7, Islamabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 61.75,
+          "winter_days": 55,
+          "monsoon_median": 26.54,
+          "monsoon_days": 134,
+          "winter_minus_monsoon": 35.21
+        },
+        {
+          "location_id": 4884063,
+          "name": "Govt. Graduate College, Asghar Mall,",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 137.29,
+          "winter_days": 81,
+          "monsoon_median": 36.44,
+          "monsoon_days": 149,
+          "winter_minus_monsoon": 100.85
+        },
+        {
+          "location_id": 233470,
+          "name": "Islamabad",
+          "instrument_class": "reference",
+          "winter_median": 96.21,
+          "winter_days": 302,
+          "monsoon_median": 28.98,
+          "monsoon_days": 344,
+          "winter_minus_monsoon": 67.23
+        },
+        {
+          "location_id": 4608422,
+          "name": "Park Road F-8/1 Sector Islamabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 88.31,
+          "winter_days": 90,
+          "monsoon_median": 37.39,
+          "monsoon_days": 126,
+          "winter_minus_monsoon": 50.92
+        },
+        {
+          "location_id": 4567363,
+          "name": "Public Health Engineering",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 147.01,
+          "winter_days": 45,
+          "monsoon_median": 36.68,
+          "monsoon_days": 223,
+          "winter_minus_monsoon": 110.33
+        },
+        {
+          "location_id": 4566426,
+          "name": "Punjab Food Authority",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 127.3,
+          "winter_days": 59,
+          "monsoon_median": 40.79,
+          "monsoon_days": 133,
+          "winter_minus_monsoon": 86.51
+        },
+        {
+          "location_id": 4565419,
+          "name": "Social Welfare Department",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 119.3,
+          "winter_days": 92,
+          "monsoon_median": 36.52,
+          "monsoon_days": 165,
+          "winter_minus_monsoon": 82.78
+        },
+        {
+          "location_id": 6135335,
+          "name": "Street # 1, F-6/3",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 60.06,
+          "winter_days": 54,
+          "monsoon_median": 28.39,
+          "monsoon_days": 120,
+          "winter_minus_monsoon": 31.67
+        },
+        {
+          "location_id": 6135304,
+          "name": "Street 8, Sector F-7/3, Islamabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 67.77,
+          "winter_days": 110,
+          "monsoon_median": 28.85,
+          "monsoon_days": 120,
+          "winter_minus_monsoon": 38.92
+        },
+        {
+          "location_id": 8634,
+          "name": "US Diplomatic Post: Islamabad",
+          "instrument_class": "reference",
+          "winter_median": 84.73,
+          "winter_days": 287,
+          "monsoon_median": 29.88,
+          "monsoon_days": 507,
+          "winter_minus_monsoon": 54.85
+        },
+        {
+          "location_id": 4579733,
+          "name": "WASA 2 (Sufaid tanki)",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 139.7,
+          "winter_days": 58,
+          "monsoon_median": 35.98,
+          "monsoon_days": 157,
+          "winter_minus_monsoon": 103.72
+        },
+        {
+          "location_id": 4556719,
+          "name": "Wasa 3, OHR Office ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 142.7,
+          "winter_days": 63,
+          "monsoon_median": 39.62,
+          "monsoon_days": 89,
+          "winter_minus_monsoon": 103.08
+        },
+        {
+          "location_id": 6135345,
+          "name": "house street22 e7",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 69.11,
+          "winter_days": 90,
+          "monsoon_median": 25.04,
+          "monsoon_days": 37,
+          "winter_minus_monsoon": 44.07
+        }
+      ]
+    },
+    {
+      "place": "Kahuta",
+      "stations": [
+        {
+          "location_id": 6131330,
+          "name": "Govt Higher Secondary School Karore Kotli Sattian",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 48.61,
+          "winter_days": 84,
+          "monsoon_median": 34.43,
+          "monsoon_days": 58,
+          "winter_minus_monsoon": 14.18
+        }
+      ]
+    },
+    {
+      "place": "Karachi",
+      "stations": [
+        {
+          "location_id": 4837113,
+          "name": "Aga khan University Main Campus",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 86.4,
+          "winter_days": 53,
+          "monsoon_median": 21.6,
+          "monsoon_days": 211,
+          "winter_minus_monsoon": 64.8
+        },
+        {
+          "location_id": 4808325,
+          "name": "Aman Khan kaka khail",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 92.96,
+          "winter_days": 68,
+          "monsoon_median": 27.84,
+          "monsoon_days": 99,
+          "winter_minus_monsoon": 65.12
+        },
+        {
+          "location_id": 4932783,
+          "name": "Climate Action Center",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 77.39,
+          "winter_days": 106,
+          "monsoon_median": 25.45,
+          "monsoon_days": 196,
+          "winter_minus_monsoon": 51.94
+        },
+        {
+          "location_id": 4815820,
+          "name": "DG House DHA 5",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 88.68,
+          "winter_days": 83,
+          "monsoon_median": 21.17,
+          "monsoon_days": 91,
+          "winter_minus_monsoon": 67.51
+        },
+        {
+          "location_id": 4985886,
+          "name": "G3 Engineering Consultants karachi",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 94.97,
+          "winter_days": 72,
+          "monsoon_median": 18.8,
+          "monsoon_days": 180,
+          "winter_minus_monsoon": 76.17
+        },
+        {
+          "location_id": 4804767,
+          "name": "Gulshan-e-Iqbal",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 90.04,
+          "winter_days": 87,
+          "monsoon_median": 24.97,
+          "monsoon_days": 61,
+          "winter_minus_monsoon": 65.07
+        },
+        {
+          "location_id": 8156,
+          "name": "Karachi",
+          "instrument_class": "reference",
+          "winter_median": 80.94,
+          "winter_days": 360,
+          "monsoon_median": 25.25,
+          "monsoon_days": 490,
+          "winter_minus_monsoon": 55.69
+        },
+        {
+          "location_id": 4793473,
+          "name": "NED University City Campus",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 94.03,
+          "winter_days": 30,
+          "monsoon_median": 28.48,
+          "monsoon_days": 59,
+          "winter_minus_monsoon": 65.55
+        },
+        {
+          "location_id": 4847173,
+          "name": "Orangi Pilot Project",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 110.75,
+          "winter_days": 40,
+          "monsoon_median": 28.35,
+          "monsoon_days": 99,
+          "winter_minus_monsoon": 82.4
+        },
+        {
+          "location_id": 4791924,
+          "name": "Urban Resource Center",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 94.74,
+          "winter_days": 63,
+          "monsoon_median": 34.62,
+          "monsoon_days": 201,
+          "winter_minus_monsoon": 60.12
+        },
+        {
+          "location_id": 4838122,
+          "name": "Urban Unit Karachi",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 97.04,
+          "winter_days": 53,
+          "monsoon_median": 24.94,
+          "monsoon_days": 75,
+          "winter_minus_monsoon": 72.1
+        },
+        {
+          "location_id": 6135302,
+          "name": "WWF-Pakistan Karachi Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 71.44,
+          "winter_days": 100,
+          "monsoon_median": 27.4,
+          "monsoon_days": 116,
+          "winter_minus_monsoon": 44.04
+        },
+        {
+          "location_id": 4814327,
+          "name": "Zafar Memon DHA",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 83.2,
+          "winter_days": 109,
+          "monsoon_median": 10.36,
+          "monsoon_days": 191,
+          "winter_minus_monsoon": 72.84
+        }
+      ]
+    },
+    {
+      "place": "Kasur",
+      "stations": [
+        {
+          "location_id": 4908792,
+          "name": "DC Office, Kasur",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 254.55,
+          "winter_days": 53,
+          "monsoon_median": 45.86,
+          "monsoon_days": 151,
+          "winter_minus_monsoon": 208.69
+        }
+      ]
+    },
+    {
+      "place": "Khairpur",
+      "stations": [
+        {
+          "location_id": 6135461,
+          "name": "BBUSTECH - Air Quality Monitoring Station",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 170.04,
+          "winter_days": 75,
+          "monsoon_median": 31.83,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 138.21
+        }
+      ]
+    },
+    {
+      "place": "Lahore",
+      "stations": [
+        {
+          "location_id": 6125629,
+          "name": "ARC, Lahore",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 238.15,
+          "winter_days": 77,
+          "monsoon_median": 44.73,
+          "monsoon_days": 87,
+          "winter_minus_monsoon": 193.42
+        },
+        {
+          "location_id": 6135306,
+          "name": "Askari 10",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 121.99,
+          "winter_days": 107,
+          "monsoon_median": 24.43,
+          "monsoon_days": 119,
+          "winter_minus_monsoon": 97.56
+        },
+        {
+          "location_id": 4515157,
+          "name": "Barki, Lahore",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 217.08,
+          "winter_days": 107,
+          "monsoon_median": 44.09,
+          "monsoon_days": 199,
+          "winter_minus_monsoon": 172.99
+        },
+        {
+          "location_id": 4698865,
+          "name": "Cantonment",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 215.61,
+          "winter_days": 78,
+          "monsoon_median": 44.12,
+          "monsoon_days": 110,
+          "winter_minus_monsoon": 171.49
+        },
+        {
+          "location_id": 4527035,
+          "name": "Civil Secretariat",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 225.76,
+          "winter_days": 87,
+          "monsoon_median": 48.44,
+          "monsoon_days": 171,
+          "winter_minus_monsoon": 177.32
+        },
+        {
+          "location_id": 4605119,
+          "name": "College Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 224.43,
+          "winter_days": 75,
+          "monsoon_median": 45.37,
+          "monsoon_days": 151,
+          "winter_minus_monsoon": 179.06
+        },
+        {
+          "location_id": 6135349,
+          "name": "Diamond Paint industries PVT LTD.",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 148.17,
+          "winter_days": 95,
+          "monsoon_median": 61.04,
+          "monsoon_days": 119,
+          "winter_minus_monsoon": 87.13
+        },
+        {
+          "location_id": 6135368,
+          "name": "FF Pakistan - 1",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 147.29,
+          "winter_days": 90,
+          "monsoon_median": 44.62,
+          "monsoon_days": 79,
+          "winter_minus_monsoon": 102.67
+        },
+        {
+          "location_id": 4527306,
+          "name": "FOOT & MOUTH DISEASE RESEARCH CENTRE",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 233.18,
+          "winter_days": 93,
+          "monsoon_median": 51.29,
+          "monsoon_days": 212,
+          "winter_minus_monsoon": 181.89
+        },
+        {
+          "location_id": 4757305,
+          "name": "Forman Christian College & Chartered University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 244.23,
+          "winter_days": 64,
+          "monsoon_median": 46.74,
+          "monsoon_days": 195,
+          "winter_minus_monsoon": 197.49
+        },
+        {
+          "location_id": 6135457,
+          "name": "GENERATION Pvt ltd",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 155.06,
+          "winter_days": 70,
+          "monsoon_median": 30.78,
+          "monsoon_days": 96,
+          "winter_minus_monsoon": 124.28
+        },
+        {
+          "location_id": 4535267,
+          "name": "Gajju Matta (Kahna)",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 196.76,
+          "winter_days": 39,
+          "monsoon_median": 54.31,
+          "monsoon_days": 112,
+          "winter_minus_monsoon": 142.45
+        },
+        {
+          "location_id": 6135313,
+          "name": "Ghazi Road Interchange",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 143.44,
+          "winter_days": 81,
+          "monsoon_median": 48.38,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 95.06
+        },
+        {
+          "location_id": 6135301,
+          "name": "Grand Charter School",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 124.25,
+          "winter_days": 85,
+          "monsoon_median": 40.62,
+          "monsoon_days": 39,
+          "winter_minus_monsoon": 83.63
+        },
+        {
+          "location_id": 3345258,
+          "name": "Green Acres Extension (Pine Avenue Road)-3315193",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 179.63,
+          "winter_days": 115,
+          "monsoon_median": 52.85,
+          "monsoon_days": 104,
+          "winter_minus_monsoon": 126.78
+        },
+        {
+          "location_id": 4618814,
+          "name": "Gulberg III",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 212.63,
+          "winter_days": 69,
+          "monsoon_median": 50.57,
+          "monsoon_days": 234,
+          "winter_minus_monsoon": 162.06
+        },
+        {
+          "location_id": 4527402,
+          "name": "HBFC Society, DHA Phase 5 (Hussainy House)",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 213.24,
+          "winter_days": 90,
+          "monsoon_median": 39.4,
+          "monsoon_days": 190,
+          "winter_minus_monsoon": 173.84
+        },
+        {
+          "location_id": 6135348,
+          "name": "HC - Askari 10",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 137.74,
+          "winter_days": 103,
+          "monsoon_median": 40.03,
+          "monsoon_days": 88,
+          "winter_minus_monsoon": 97.71
+        },
+        {
+          "location_id": 6135351,
+          "name": "Hiking & Mountaineering Club GCU Lahore",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 150.67,
+          "winter_days": 93,
+          "monsoon_median": 65.09,
+          "monsoon_days": 103,
+          "winter_minus_monsoon": 85.58
+        },
+        {
+          "location_id": 6135328,
+          "name": "Honda Gateway",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 132.53,
+          "winter_days": 102,
+          "monsoon_median": 48.78,
+          "monsoon_days": 118,
+          "winter_minus_monsoon": 83.75
+        },
+        {
+          "location_id": 4565933,
+          "name": "IEEE, Punjab University, LHR",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 213.25,
+          "winter_days": 84,
+          "monsoon_median": 45.52,
+          "monsoon_days": 169,
+          "winter_minus_monsoon": 167.73
+        },
+        {
+          "location_id": 4566427,
+          "name": "Johar Town",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 253.39,
+          "winter_days": 33,
+          "monsoon_median": 46.42,
+          "monsoon_days": 112,
+          "winter_minus_monsoon": 206.97
+        },
+        {
+          "location_id": 4609353,
+          "name": "Kahna Hospital ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 297.25,
+          "winter_days": 72,
+          "monsoon_median": 60.9,
+          "monsoon_days": 192,
+          "winter_minus_monsoon": 236.35
+        },
+        {
+          "location_id": 6135329,
+          "name": "LAS Lahore",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 111.17,
+          "winter_days": 100,
+          "monsoon_median": 39.4,
+          "monsoon_days": 116,
+          "winter_minus_monsoon": 71.77
+        },
+        {
+          "location_id": 1894641,
+          "name": "Lahore",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 175.31,
+          "winter_days": 216,
+          "monsoon_median": 40.64,
+          "monsoon_days": 182,
+          "winter_minus_monsoon": 134.67
+        },
+        {
+          "location_id": 4527173,
+          "name": "Learning Alliance Intl. DHA",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 224.76,
+          "winter_days": 87,
+          "monsoon_median": 42.45,
+          "monsoon_days": 230,
+          "winter_minus_monsoon": 182.31
+        },
+        {
+          "location_id": 4568423,
+          "name": "Model Town",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 183.94,
+          "winter_days": 91,
+          "monsoon_median": 47.06,
+          "monsoon_days": 220,
+          "winter_minus_monsoon": 136.88
+        },
+        {
+          "location_id": 6135350,
+          "name": "NPPMCL",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 138.02,
+          "winter_days": 90,
+          "monsoon_median": 44.96,
+          "monsoon_days": 111,
+          "winter_minus_monsoon": 93.06
+        },
+        {
+          "location_id": 4699919,
+          "name": "Pak Arab",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 226.51,
+          "winter_days": 85,
+          "monsoon_median": 60.28,
+          "monsoon_days": 60,
+          "winter_minus_monsoon": 166.23
+        },
+        {
+          "location_id": 6135295,
+          "name": "Pakistan Engineering Services (Pvt) Ltd.",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 146.19,
+          "winter_days": 110,
+          "monsoon_median": 53.08,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 93.11
+        },
+        {
+          "location_id": 6135366,
+          "name": "Phase8-DHA",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 232.65,
+          "winter_days": 79,
+          "monsoon_median": 51.23,
+          "monsoon_days": 48,
+          "winter_minus_monsoon": 181.42
+        },
+        {
+          "location_id": 4555745,
+          "name": "Ravi Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 263.08,
+          "winter_days": 80,
+          "monsoon_median": 53.71,
+          "monsoon_days": 153,
+          "winter_minus_monsoon": 209.37
+        },
+        {
+          "location_id": 6135319,
+          "name": "Revenue Employees Coop Housing Society",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 103.04,
+          "winter_days": 106,
+          "monsoon_median": 29.04,
+          "monsoon_days": 113,
+          "winter_minus_monsoon": 74.0
+        },
+        {
+          "location_id": 4700982,
+          "name": "Samanabad",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 147.4,
+          "winter_days": 73,
+          "monsoon_median": 43.38,
+          "monsoon_days": 193,
+          "winter_minus_monsoon": 104.02
+        },
+        {
+          "location_id": 4554729,
+          "name": "Sandha Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 231.42,
+          "winter_days": 54,
+          "monsoon_median": 42.35,
+          "monsoon_days": 145,
+          "winter_minus_monsoon": 189.07
+        },
+        {
+          "location_id": 6135309,
+          "name": "Scarsdale International School",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 115.12,
+          "winter_days": 99,
+          "monsoon_median": 45.38,
+          "monsoon_days": 111,
+          "winter_minus_monsoon": 69.74
+        },
+        {
+          "location_id": 6135336,
+          "name": "Syed Maratib Ali Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 200.27,
+          "winter_days": 110,
+          "monsoon_median": 52.46,
+          "monsoon_days": 113,
+          "winter_minus_monsoon": 147.81
+        },
+        {
+          "location_id": 5371017,
+          "name": "Thokar Niaz Baig",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 197.23,
+          "winter_days": 70,
+          "monsoon_median": 47.63,
+          "monsoon_days": 98,
+          "winter_minus_monsoon": 149.6
+        },
+        {
+          "location_id": 8664,
+          "name": "US Diplomatic Post: Lahore",
+          "instrument_class": "reference",
+          "winter_median": 207.88,
+          "winter_days": 417,
+          "monsoon_median": 54.15,
+          "monsoon_days": 510,
+          "winter_minus_monsoon": 153.73
+        },
+        {
+          "location_id": 6135330,
+          "name": "University of Central Punjab",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 116.13,
+          "winter_days": 108,
+          "monsoon_median": 48.38,
+          "monsoon_days": 114,
+          "winter_minus_monsoon": 67.75
+        },
+        {
+          "location_id": 6135357,
+          "name": "VTS",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 133.17,
+          "winter_days": 108,
+          "monsoon_median": 48.52,
+          "monsoon_days": 113,
+          "winter_minus_monsoon": 84.65
+        },
+        {
+          "location_id": 6135299,
+          "name": "Yani Home",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 111.44,
+          "winter_days": 86,
+          "monsoon_median": 49.78,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 61.66
+        }
+      ]
+    },
+    {
+      "place": "Lodhran",
+      "stations": [
+        {
+          "location_id": 6135294,
+          "name": "Ali Tareen Farms",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 135.96,
+          "winter_days": 96,
+          "monsoon_median": 37.54,
+          "monsoon_days": 77,
+          "winter_minus_monsoon": 98.42
+        }
+      ]
+    },
+    {
+      "place": "Malir",
+      "stations": [
+        {
+          "location_id": 4838712,
+          "name": "Asif Gulistan-e-Johar",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 77.89,
+          "winter_days": 104,
+          "monsoon_median": 30.29,
+          "monsoon_days": 178,
+          "winter_minus_monsoon": 47.6
+        },
+        {
+          "location_id": 6135321,
+          "name": "Dawlance Pvt Ltd",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 88.92,
+          "winter_days": 96,
+          "monsoon_median": 25.91,
+          "monsoon_days": 120,
+          "winter_minus_monsoon": 63.01
+        },
+        {
+          "location_id": 4840233,
+          "name": "Engr Muzaffar Malir Cantonment, Askari 5",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 73.35,
+          "winter_days": 66,
+          "monsoon_median": 26.03,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 47.32
+        },
+        {
+          "location_id": 6135354,
+          "name": "Jamkanda",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 72.9,
+          "winter_days": 70,
+          "monsoon_median": 19.89,
+          "monsoon_days": 93,
+          "winter_minus_monsoon": 53.01
+        },
+        {
+          "location_id": 4837117,
+          "name": "NED Main Campus",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 81.91,
+          "winter_days": 94,
+          "monsoon_median": 27.02,
+          "monsoon_days": 96,
+          "winter_minus_monsoon": 54.89
+        }
+      ]
+    },
+    {
+      "place": "Mandi Bahauddin",
+      "stations": [
+        {
+          "location_id": 6135296,
+          "name": "Sufi City",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 134.73,
+          "winter_days": 90,
+          "monsoon_median": 37.24,
+          "monsoon_days": 98,
+          "winter_minus_monsoon": 97.49
+        }
+      ]
+    },
+    {
+      "place": "Mingora",
+      "stations": [
+        {
+          "location_id": 6135286,
+          "name": "Malam Jabba Chairlift",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 11.93,
+          "winter_days": 81,
+          "monsoon_median": 16.44,
+          "monsoon_days": 84,
+          "winter_minus_monsoon": -4.51
+        }
+      ]
+    },
+    {
+      "place": "Mirpur Khas",
+      "stations": [
+        {
+          "location_id": 6135376,
+          "name": "St.Michael's Church, Tando Adam Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 97.37,
+          "winter_days": 56,
+          "monsoon_median": 25.41,
+          "monsoon_days": 107,
+          "winter_minus_monsoon": 71.96
+        }
+      ]
+    },
+    {
+      "place": "Multan",
+      "stations": [
+        {
+          "location_id": 4771378,
+          "name": "Cantt Public School & College",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 190.4,
+          "winter_days": 70,
+          "monsoon_median": 38.46,
+          "monsoon_days": 143,
+          "winter_minus_monsoon": 151.94
+        },
+        {
+          "location_id": 6135365,
+          "name": "Khanewal Road near Shamsabad Colony",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 84.36,
+          "winter_days": 90,
+          "monsoon_median": 36.84,
+          "monsoon_days": 108,
+          "winter_minus_monsoon": 47.52
+        },
+        {
+          "location_id": 4760841,
+          "name": "Metropolitan corporation office ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 185.05,
+          "winter_days": 93,
+          "monsoon_median": 44.55,
+          "monsoon_days": 133,
+          "winter_minus_monsoon": 140.5
+        },
+        {
+          "location_id": 4770827,
+          "name": "Muhammad Nawaz Sharif University of  Agriculture",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 252.96,
+          "winter_days": 63,
+          "monsoon_median": 41.01,
+          "monsoon_days": 159,
+          "winter_minus_monsoon": 211.95
+        },
+        {
+          "location_id": 6135363,
+          "name": "Multan Cantonment",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 94.05,
+          "winter_days": 100,
+          "monsoon_median": 24.15,
+          "monsoon_days": 114,
+          "winter_minus_monsoon": 69.9
+        },
+        {
+          "location_id": 4758328,
+          "name": "Multan Industrial Estate",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 104.67,
+          "winter_days": 89,
+          "monsoon_median": 35.61,
+          "monsoon_days": 124,
+          "winter_minus_monsoon": 69.06
+        },
+        {
+          "location_id": 4767239,
+          "name": "NFC IET Multan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 145.86,
+          "winter_days": 74,
+          "monsoon_median": 36.41,
+          "monsoon_days": 71,
+          "winter_minus_monsoon": 109.45
+        },
+        {
+          "location_id": 4779736,
+          "name": "WASA office, Chungi #09",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 241.08,
+          "winter_days": 35,
+          "monsoon_median": 40.23,
+          "monsoon_days": 39,
+          "winter_minus_monsoon": 200.85
+        },
+        {
+          "location_id": 4769229,
+          "name": "women university",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 200.95,
+          "winter_days": 83,
+          "monsoon_median": 44.42,
+          "monsoon_days": 173,
+          "winter_minus_monsoon": 156.53
+        }
+      ]
+    },
+    {
+      "place": "Murree",
+      "stations": [
+        {
+          "location_id": 6137242,
+          "name": "Deputy Commissioner Office, Murree",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 31.06,
+          "winter_days": 60,
+          "monsoon_median": 32.93,
+          "monsoon_days": 65,
+          "winter_minus_monsoon": -1.87
+        },
+        {
+          "location_id": 6130291,
+          "name": "Govt Boys High School Rawat Murree",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 42.67,
+          "winter_days": 82,
+          "monsoon_median": 31.25,
+          "monsoon_days": 89,
+          "winter_minus_monsoon": 11.42
+        },
+        {
+          "location_id": 6130996,
+          "name": "Govt Girls High School Samli Tajjal Murree",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 59.25,
+          "winter_days": 31,
+          "monsoon_median": 34.18,
+          "monsoon_days": 96,
+          "winter_minus_monsoon": 25.07
+        },
+        {
+          "location_id": 6130288,
+          "name": "Govt Girls High School, Murree City",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 38.38,
+          "winter_days": 86,
+          "monsoon_median": 30.96,
+          "monsoon_days": 109,
+          "winter_minus_monsoon": 7.42
+        },
+        {
+          "location_id": 6131254,
+          "name": "Govt Sufi Abdul Aziz High School Kotli Sattian",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 51.64,
+          "winter_days": 81,
+          "monsoon_median": 31.85,
+          "monsoon_days": 53,
+          "winter_minus_monsoon": 19.79
+        }
+      ]
+    },
+    {
+      "place": "Nankana Sahib",
+      "stations": [
+        {
+          "location_id": 6135489,
+          "name": "Mahar Street Feroze Wattwan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 175.25,
+          "winter_days": 98,
+          "monsoon_median": 46.09,
+          "monsoon_days": 95,
+          "winter_minus_monsoon": 129.16
+        }
+      ]
+    },
+    {
+      "place": "Narowal",
+      "stations": [
+        {
+          "location_id": 6138140,
+          "name": "Govt Boys High School, Narowal",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 191.52,
+          "winter_days": 78,
+          "monsoon_median": 42.74,
+          "monsoon_days": 108,
+          "winter_minus_monsoon": 148.78
+        }
+      ]
+    },
+    {
+      "place": "Pasrur",
+      "stations": [
+        {
+          "location_id": 4997881,
+          "name": "Mc Office Pasrur",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 97.01,
+          "winter_days": 58,
+          "monsoon_median": 56.22,
+          "monsoon_days": 30,
+          "winter_minus_monsoon": 40.79
+        }
+      ]
+    },
+    {
+      "place": "Pattoki",
+      "stations": [
+        {
+          "location_id": 6135305,
+          "name": "NPPMCL-BALLOKI",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 150.67,
+          "winter_days": 92,
+          "monsoon_median": 45.11,
+          "monsoon_days": 106,
+          "winter_minus_monsoon": 105.56
+        }
+      ]
+    },
+    {
+      "place": "Peshawar",
+      "stations": [
+        {
+          "location_id": 4600078,
+          "name": "Abasyn University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 205.12,
+          "winter_days": 94,
+          "monsoon_median": 52.87,
+          "monsoon_days": 220,
+          "winter_minus_monsoon": 152.25
+        },
+        {
+          "location_id": 4952332,
+          "name": "Gandhara University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 143.66,
+          "winter_days": 85,
+          "monsoon_median": 42.04,
+          "monsoon_days": 200,
+          "winter_minus_monsoon": 101.62
+        },
+        {
+          "location_id": 4605120,
+          "name": "Hayatabad phase 7",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 145.19,
+          "winter_days": 80,
+          "monsoon_median": 49.53,
+          "monsoon_days": 94,
+          "winter_minus_monsoon": 95.66
+        },
+        {
+          "location_id": 4608419,
+          "name": "IMSciences Institute Peshwar",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 107.96,
+          "winter_days": 84,
+          "monsoon_median": 43.91,
+          "monsoon_days": 191,
+          "winter_minus_monsoon": 64.05
+        },
+        {
+          "location_id": 4607068,
+          "name": "NIUIP",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 25.73,
+          "winter_days": 89,
+          "monsoon_median": 29.75,
+          "monsoon_days": 211,
+          "winter_minus_monsoon": -4.02
+        },
+        {
+          "location_id": 8088,
+          "name": "Peshawar",
+          "instrument_class": "reference",
+          "winter_median": 109.65,
+          "winter_days": 410,
+          "monsoon_median": 50.27,
+          "monsoon_days": 452,
+          "winter_minus_monsoon": 59.38
+        },
+        {
+          "location_id": 4607067,
+          "name": "Shaheed Benazir Women University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 274.9,
+          "winter_days": 68,
+          "monsoon_median": 48.02,
+          "monsoon_days": 159,
+          "winter_minus_monsoon": 226.88
+        },
+        {
+          "location_id": 4605118,
+          "name": "Small industrial development board(SIDB)",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 212.17,
+          "winter_days": 40,
+          "monsoon_median": 45.67,
+          "monsoon_days": 215,
+          "winter_minus_monsoon": 166.5
+        },
+        {
+          "location_id": 4645154,
+          "name": "Urban Policy Unit",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 138.66,
+          "winter_days": 101,
+          "monsoon_median": 50.38,
+          "monsoon_days": 128,
+          "winter_minus_monsoon": 88.28
+        },
+        {
+          "location_id": 4608423,
+          "name": "WWF Office ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 147.6,
+          "winter_days": 93,
+          "monsoon_median": 44.78,
+          "monsoon_days": 216,
+          "winter_minus_monsoon": 102.82
+        },
+        {
+          "location_id": 6135308,
+          "name": "WWF-Pakistan Peshawar Regional Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 122.69,
+          "winter_days": 106,
+          "monsoon_median": 41.0,
+          "monsoon_days": 115,
+          "winter_minus_monsoon": 81.69
+        }
+      ]
+    },
+    {
+      "place": "Quetta",
+      "stations": [
+        {
+          "location_id": 4771376,
+          "name": "EPA OFFICE",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 46.87,
+          "winter_days": 89,
+          "monsoon_median": 21.53,
+          "monsoon_days": 96,
+          "winter_minus_monsoon": 25.34
+        },
+        {
+          "location_id": 4767718,
+          "name": "G3 Engineering Consultancy, Quetta",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 54.29,
+          "winter_days": 91,
+          "monsoon_median": 27.82,
+          "monsoon_days": 114,
+          "winter_minus_monsoon": 26.47
+        },
+        {
+          "location_id": 4770826,
+          "name": "Helping hand Balochestan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 35.83,
+          "winter_days": 61,
+          "monsoon_median": 19.83,
+          "monsoon_days": 180,
+          "winter_minus_monsoon": 16.0
+        },
+        {
+          "location_id": 4757303,
+          "name": "Industries and Commerce",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 53.03,
+          "winter_days": 32,
+          "monsoon_median": 25.06,
+          "monsoon_days": 78,
+          "winter_minus_monsoon": 27.97
+        },
+        {
+          "location_id": 4767238,
+          "name": "Institute of Public Health",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 26.05,
+          "winter_days": 83,
+          "monsoon_median": 20.27,
+          "monsoon_days": 86,
+          "winter_minus_monsoon": 5.78
+        },
+        {
+          "location_id": 4771882,
+          "name": "Jinnah Town Quetta ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 44.55,
+          "winter_days": 70,
+          "monsoon_median": 26.14,
+          "monsoon_days": 125,
+          "winter_minus_monsoon": 18.41
+        },
+        {
+          "location_id": 4759316,
+          "name": "SWISS Plaza Quetta",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 40.91,
+          "winter_days": 77,
+          "monsoon_median": 25.11,
+          "monsoon_days": 119,
+          "winter_minus_monsoon": 15.8
+        },
+        {
+          "location_id": 4756280,
+          "name": "University of Balochistan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 58.69,
+          "winter_days": 99,
+          "monsoon_median": 40.63,
+          "monsoon_days": 176,
+          "winter_minus_monsoon": 18.06
+        }
+      ]
+    },
+    {
+      "place": "Rahim Yar Khan",
+      "stations": [
+        {
+          "location_id": 6137022,
+          "name": "Government Boys Colony School, Rahim Yar Khan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 218.24,
+          "winter_days": 48,
+          "monsoon_median": 25.08,
+          "monsoon_days": 80,
+          "winter_minus_monsoon": 193.16
+        },
+        {
+          "location_id": 6135291,
+          "name": "WWF-Pakistan Rahim Yar Khan Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 191.75,
+          "winter_days": 109,
+          "monsoon_median": 39.36,
+          "monsoon_days": 110,
+          "winter_minus_monsoon": 152.39
+        }
+      ]
+    },
+    {
+      "place": "Raiwind",
+      "stations": [
+        {
+          "location_id": 6135374,
+          "name": "Near Ada Plot, Raiwind Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 158.78,
+          "winter_days": 98,
+          "monsoon_median": 42.25,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 116.53
+        }
+      ]
+    },
+    {
+      "place": "Rawalpindi",
+      "stations": [
+        {
+          "location_id": 6135310,
+          "name": "Bahria Town Phase 2",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 72.25,
+          "winter_days": 101,
+          "monsoon_median": 22.75,
+          "monsoon_days": 113,
+          "winter_minus_monsoon": 49.5
+        },
+        {
+          "location_id": 4567364,
+          "name": "Conservator of Forest, North zone",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 151.03,
+          "winter_days": 79,
+          "monsoon_median": 37.54,
+          "monsoon_days": 157,
+          "winter_minus_monsoon": 113.49
+        },
+        {
+          "location_id": 6135307,
+          "name": "Dr Abuzar - Bahria Town, Phase 5",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 76.81,
+          "winter_days": 108,
+          "monsoon_median": 22.3,
+          "monsoon_days": 120,
+          "winter_minus_monsoon": 54.51
+        },
+        {
+          "location_id": 4917341,
+          "name": "NASTP",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 104.26,
+          "winter_days": 79,
+          "monsoon_median": 27.84,
+          "monsoon_days": 148,
+          "winter_minus_monsoon": 76.42
+        },
+        {
+          "location_id": 4567932,
+          "name": "PHA Head Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 138.48,
+          "winter_days": 85,
+          "monsoon_median": 36.59,
+          "monsoon_days": 175,
+          "winter_minus_monsoon": 101.89
+        },
+        {
+          "location_id": 4554236,
+          "name": "Rawalpindi Women University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 127.81,
+          "winter_days": 90,
+          "monsoon_median": 35.87,
+          "monsoon_days": 239,
+          "winter_minus_monsoon": 91.94
+        },
+        {
+          "location_id": 4565932,
+          "name": "WASA Head Office 1",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 130.28,
+          "winter_days": 71,
+          "monsoon_median": 35.53,
+          "monsoon_days": 215,
+          "winter_minus_monsoon": 94.75
+        }
+      ]
+    },
+    {
+      "place": "Rojhan",
+      "stations": [
+        {
+          "location_id": 6135339,
+          "name": "JDW Unit 1",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 150.6,
+          "winter_days": 89,
+          "monsoon_median": 37.65,
+          "monsoon_days": 111,
+          "winter_minus_monsoon": 112.95
+        }
+      ]
+    },
+    {
+      "place": "Sambrial",
+      "stations": [
+        {
+          "location_id": 4725232,
+          "name": "AC  Sambrial",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 189.46,
+          "winter_days": 51,
+          "monsoon_median": 42.34,
+          "monsoon_days": 117,
+          "winter_minus_monsoon": 147.12
+        }
+      ]
+    },
+    {
+      "place": "Sialkot",
+      "stations": [
+        {
+          "location_id": 4721112,
+          "name": "Agriculture  Office Emnabad Road",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 177.6,
+          "winter_days": 60,
+          "monsoon_median": 55.37,
+          "monsoon_days": 42,
+          "winter_minus_monsoon": 122.23
+        },
+        {
+          "location_id": 4791416,
+          "name": "Allama iqbal hospital",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 213.38,
+          "winter_days": 84,
+          "monsoon_median": 46.26,
+          "monsoon_days": 71,
+          "winter_minus_monsoon": 167.12
+        },
+        {
+          "location_id": 4722655,
+          "name": "Divisional Forest office Kotli Araian",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 92.91,
+          "winter_days": 94,
+          "monsoon_median": 32.43,
+          "monsoon_days": 209,
+          "winter_minus_monsoon": 60.48
+        },
+        {
+          "location_id": 3292849,
+          "name": "Farhan Shah Labs",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 174.2,
+          "winter_days": 164,
+          "monsoon_median": 46.33,
+          "monsoon_days": 241,
+          "winter_minus_monsoon": 127.87
+        },
+        {
+          "location_id": 4792427,
+          "name": "Grand Asian University",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 152.64,
+          "winter_days": 71,
+          "monsoon_median": 41.61,
+          "monsoon_days": 147,
+          "winter_minus_monsoon": 111.03
+        },
+        {
+          "location_id": 6135287,
+          "name": "Hatim's AirVisual AQI Moniter - Chitti Sheikhan",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 108.04,
+          "winter_days": 101,
+          "monsoon_median": 43.38,
+          "monsoon_days": 90,
+          "winter_minus_monsoon": 64.66
+        },
+        {
+          "location_id": 4629400,
+          "name": "PHA, Sialkot",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 154.17,
+          "winter_days": 59,
+          "monsoon_median": 43.87,
+          "monsoon_days": 61,
+          "winter_minus_monsoon": 110.3
+        },
+        {
+          "location_id": 4712030,
+          "name": "PSGMEA",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 161.84,
+          "winter_days": 66,
+          "monsoon_median": 45.49,
+          "monsoon_days": 89,
+          "winter_minus_monsoon": 116.35
+        },
+        {
+          "location_id": 4710567,
+          "name": "Regional Ombudsman Office",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 176.53,
+          "winter_days": 88,
+          "monsoon_median": 40.61,
+          "monsoon_days": 176,
+          "winter_minus_monsoon": 135.92
+        },
+        {
+          "location_id": 4629401,
+          "name": "SCCI ",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 172.7,
+          "winter_days": 51,
+          "monsoon_median": 41.65,
+          "monsoon_days": 130,
+          "winter_minus_monsoon": 131.05
+        },
+        {
+          "location_id": 4721113,
+          "name": "SWMC",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 156.6,
+          "winter_days": 68,
+          "monsoon_median": 48.17,
+          "monsoon_days": 102,
+          "winter_minus_monsoon": 108.43
+        },
+        {
+          "location_id": 4803720,
+          "name": "Sialkot Medical College",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 190.91,
+          "winter_days": 65,
+          "monsoon_median": 37.31,
+          "monsoon_days": 174,
+          "winter_minus_monsoon": 153.6
+        },
+        {
+          "location_id": 5803519,
+          "name": "Social Walfare Sialkot",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 203.29,
+          "winter_days": 62,
+          "monsoon_median": 41.98,
+          "monsoon_days": 93,
+          "winter_minus_monsoon": 161.31
+        },
+        {
+          "location_id": 4803208,
+          "name": "University Of Sialkot",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 160.44,
+          "winter_days": 67,
+          "monsoon_median": 36.51,
+          "monsoon_days": 119,
+          "winter_minus_monsoon": 123.93
+        }
+      ]
+    },
+    {
+      "place": "Sukkur",
+      "stations": [
+        {
+          "location_id": 6138137,
+          "name": "WWF, Sukkur",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 208.02,
+          "winter_days": 86,
+          "monsoon_median": 30.02,
+          "monsoon_days": 40,
+          "winter_minus_monsoon": 178.0
+        }
+      ]
+    },
+    {
+      "place": "Zafarwal",
+      "stations": [
+        {
+          "location_id": 6138207,
+          "name": "Govt Boys High School, Zafarwal",
+          "instrument_class": "low-cost sensor",
+          "winter_median": 170.52,
+          "winter_days": 52,
+          "monsoon_median": 46.84,
+          "monsoon_days": 55,
+          "winter_minus_monsoon": 123.68
+        }
+      ]
+    }
+  ]
+}

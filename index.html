@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lahore Air Quality Watch</title>
+    <meta
+      name="description"
+      content="Measured PM2.5 for Pakistani places that have monitors, with Lahore charts and a day-ahead forecast scored on held-out hours."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview">Lahore Air Quality Watch</a>
+      <nav>
+        <a href="#places">Places</a>
+        <a href="#lahore">Lahore</a>
+        <a href="#timing">Timing</a>
+        <a href="#cities">Cities</a>
+        <a href="#health">Health guide</a>
+        <a href="#forecast">Forecast</a>
+        <a href="#methods">Methods</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero">
+        <p class="eyebrow">Measured air quality · OpenAQ archive</p>
+        <h1>Air quality where Pakistan actually has monitors.</h1>
+        <p class="lede" id="hero-lede">Loading measured series…</p>
+        <div class="stat-grid" id="hero-stats"></div>
+        <p class="note" id="coverage-note">
+          This site shows only places with real monitor measurements. A city, town, or village with no monitor is left out. No reading is invented or filled in for an unmonitored place.
+        </p>
+      </section>
+
+      <section id="places" class="panel">
+        <div class="section-head">
+          <h2>Browse every monitored location</h2>
+          <p>
+            Search by place or station name, or pick a point on the map. Each point is one monitor. The charts below use that monitor’s own cleaned PM2.5 readings.
+          </p>
+        </div>
+        <div class="browser">
+          <div class="browser-controls">
+            <label>
+              Search
+              <input id="place-search" type="search" placeholder="Lahore, Quetta, station name…" />
+            </label>
+            <label>
+              Place
+              <select id="place-filter"></select>
+            </label>
+            <p class="note" id="browser-count"></p>
+            <div class="location-list" id="location-list" role="listbox" aria-label="Monitored locations"></div>
+          </div>
+          <div class="browser-map">
+            <svg id="station-map" viewBox="0 0 640 720" role="img" aria-label="Map of monitors with measurements"></svg>
+            <p class="note">Map positions come from the monitor coordinates in the downloaded files. The outline is a simplified Pakistan boundary used only for orientation.</p>
+          </div>
+        </div>
+
+        <div class="section-head tight">
+          <h3 id="selected-title">Selected monitor</h3>
+          <p id="selected-copy">Choose a monitor to see its measured PM2.5.</p>
+        </div>
+        <div class="stat-grid" id="selected-stats"></div>
+        <div class="chart-card">
+          <canvas id="chart-selected-daily" aria-label="Selected monitor daily PM2.5"></canvas>
+          <p class="chart-note" id="selected-daily-note"></p>
+        </div>
+        <div class="two-col">
+          <div class="chart-card">
+            <canvas id="chart-selected-hour" aria-label="Selected monitor PM2.5 by hour"></canvas>
+          </div>
+          <div class="chart-card">
+            <canvas id="chart-selected-season" aria-label="Selected monitor PM2.5 by season"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-selected-month" aria-label="Selected monitor PM2.5 by month"></canvas>
+        </div>
+      </section>
+
+      <section id="lahore" class="panel">
+        <div class="section-head">
+          <h2>Lahore PM2.5 over time</h2>
+          <p>
+            Daily means from the US Diplomatic Post monitor, location 8664. A day is plotted only when at least 18 valid hours remain after cleaning. The dashed line is the WHO 2021 24-hour guideline of 15 µg/m³. WHO defines that guideline as the 99th percentile, about 3 to 4 exceedance days a year. It is not a limit every day must meet.
+          </p>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-lahore-daily" aria-label="Lahore daily PM2.5"></canvas>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-lahore-monthly" aria-label="Lahore monthly PM2.5"></canvas>
+        </div>
+      </section>
+
+      <section id="timing" class="panel">
+        <div class="section-head">
+          <h2>When Lahore PM2.5 peaks</h2>
+          <p id="timing-copy">Hour and season profiles use the same cleaned reference series.</p>
+        </div>
+        <div class="two-col">
+          <div class="chart-card">
+            <canvas id="chart-hour" aria-label="Lahore PM2.5 by hour of day"></canvas>
+          </div>
+          <div class="chart-card">
+            <canvas id="chart-season" aria-label="Lahore PM2.5 by season"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-month" aria-label="Lahore PM2.5 by calendar month"></canvas>
+        </div>
+      </section>
+
+      <section id="cities" class="panel">
+        <div class="section-head">
+          <h2>Lahore, Karachi, and Islamabad</h2>
+          <p id="cities-copy">
+            The city comparison uses reference-grade monitors of the same class. Low-cost sensors are kept separate because they are a different instrument.
+          </p>
+        </div>
+        <div class="stat-grid" id="city-stats"></div>
+        <div class="chart-card">
+          <canvas id="chart-city-monthly" aria-label="Monthly PM2.5 in three cities"></canvas>
+        </div>
+        <div class="two-col">
+          <div class="chart-card">
+            <canvas id="chart-city-season" aria-label="Seasonal PM2.5 in three cities"></canvas>
+          </div>
+          <div class="chart-card">
+            <canvas id="chart-city-hour" aria-label="Hourly PM2.5 pattern in three cities"></canvas>
+          </div>
+        </div>
+        <div class="section-head tight">
+          <h3>Winter and monsoon, where both seasons were measured</h3>
+          <p>
+            A station appears here only when it has at least 30 complete days in winter and 30 complete days in the monsoon. Each bar is the median, across those stations in a place, of winter median minus monsoon median, in µg/m³. This compares measured seasons. It does not estimate a season that was not recorded.
+          </p>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart-season-gap" aria-label="Winter minus monsoon PM2.5 by monitored place"></canvas>
+        </div>
+      </section>
+
+      <section id="health" class="panel">
+        <div class="section-head">
+          <h2>Health guide for the selected monitor</h2>
+          <p>
+            The guide uses the latest complete daily mean, because the US EPA PM2.5 categories are defined for a 24-hour average. A single hour is not turned into an official AQI here. This is a plain-language reading aid, not a Pakistani government advisory.
+          </p>
+        </div>
+        <div class="health-card" id="health-card"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>EPA 2024 category</th>
+                <th>24-hour PM2.5</th>
+                <th>What it means</th>
+              </tr>
+            </thead>
+            <tbody id="health-bands"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="forecast" class="panel">
+        <div class="section-head">
+          <h2>Day-ahead forecast and spike watch</h2>
+          <p id="forecast-copy">
+            A ridge regression predicts Lahore PM2.5 24 hours ahead. The score below is from hours the model did not see during fitting.
+          </p>
+        </div>
+        <div class="stat-grid" id="forecast-stats"></div>
+        <div class="chart-card">
+          <canvas id="chart-forecast" aria-label="Held-out day-ahead forecast versus observed PM2.5"></canvas>
+        </div>
+        <div class="explain" id="forecast-explain"></div>
+      </section>
+
+      <section id="methods" class="panel">
+        <div class="section-head">
+          <h2>Which places have real data</h2>
+          <p id="methods-coverage"></p>
+        </div>
+        <div class="table-wrap">
+          <table id="coverage-table">
+            <thead>
+              <tr>
+                <th>Place</th>
+                <th>Station</th>
+                <th>Source</th>
+                <th>Licence</th>
+                <th>Valid PM2.5 hours</th>
+                <th>First–last hour</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="section-head tight">
+          <h2>How the numbers were made</h2>
+        </div>
+        <div class="methods" id="methods-copy"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built by Hafiz Haider Ali · GitHub
+        <a href="https://github.com/Haider7800">@Haider7800</a>
+        · BS AI student, AI Engineer
+      </p>
+      <p>
+        Measurements from the OpenAQ public archive. Provider licences are listed in the coverage table and in DATASETS.md. Code is MIT licensed.
+        Map outline: geoBoundaries, OpenStreetMap contributors, ODbL.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

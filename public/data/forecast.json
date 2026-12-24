@@ -1,0 +1,276 @@
+{
+  "task": "Forecast Lahore PM2.5 from recent measured hours and calendar features, then flag hours at or above 150 \u00b5g/m\u00b3.",
+  "station_location_id": 8664,
+  "primary_horizon_hours": 24,
+  "primary_reason": "A 24-hour horizon is the watch question: what will tomorrow's same hour look like? Next-hour persistence is already a strong baseline, so the day-ahead score is the harder and more useful test.",
+  "spike_definition": {
+    "threshold_ugm3": 150.0,
+    "note": "An hour is labelled a spike when measured PM2.5 is at least 150 \u00b5g/m\u00b3. This is an operational watch threshold used for evaluation, not an official advisory."
+  },
+  "next_hour": {
+    "horizon_hours": 1,
+    "split": {
+      "lambda_selection_train": "target hour before 2023-01-01 Asia/Karachi",
+      "lambda_selection_validation": "target hour in calendar year 2023",
+      "refit": "target hour before 2024-01-01 Asia/Karachi",
+      "test": "target hour on or after 2024-01-01 Asia/Karachi",
+      "train_rows_for_lambda": 16517,
+      "validation_rows": 5322,
+      "refit_rows": 21839,
+      "test_rows": 5066,
+      "test_first": "2024-01-01T12:00:00+05:00",
+      "test_last": "2025-02-18T10:00:00+05:00"
+    },
+    "features": [
+      "pm25",
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag24",
+      "roll24",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "dow"
+    ],
+    "selected_lambda": 100.0,
+    "lambda_selection": [
+      {
+        "lambda": 0.1,
+        "n": 5322,
+        "mae": 21.7,
+        "rmse": 36.498,
+        "r2": 0.9082,
+        "bias": -0.135
+      },
+      {
+        "lambda": 1.0,
+        "n": 5322,
+        "mae": 21.7,
+        "rmse": 36.498,
+        "r2": 0.9082,
+        "bias": -0.135
+      },
+      {
+        "lambda": 10.0,
+        "n": 5322,
+        "mae": 21.698,
+        "rmse": 36.498,
+        "r2": 0.9082,
+        "bias": -0.134
+      },
+      {
+        "lambda": 100.0,
+        "n": 5322,
+        "mae": 21.686,
+        "rmse": 36.496,
+        "r2": 0.9083,
+        "bias": -0.127
+      }
+    ],
+    "weights": {
+      "intercept": 6.288277,
+      "pm25": 0.918104,
+      "lag1": -0.089157,
+      "lag2": -0.033834,
+      "lag3": -0.012979,
+      "lag24": 0.033922,
+      "roll24": 0.142138,
+      "hour_sin": 2.074022,
+      "hour_cos": 7.778918,
+      "month_sin": 0.445035,
+      "month_cos": 4.20169,
+      "dow": -0.367314
+    },
+    "test_metrics": {
+      "ridge": {
+        "n": 5066,
+        "mae": 23.502,
+        "rmse": 38.629,
+        "r2": 0.9154,
+        "bias": -0.303
+      },
+      "persistence": {
+        "n": 5066,
+        "mae": 23.553,
+        "rmse": 40.429,
+        "r2": 0.9073,
+        "bias": -0.076
+      },
+      "seasonal_naive_same_hour_yesterday": {
+        "n": 5066,
+        "mae": 63.38,
+        "rmse": 102.307,
+        "r2": 0.4067,
+        "bias": 1.956
+      },
+      "month_hour_climatology": {
+        "n": 5066,
+        "mae": 67.071,
+        "rmse": 106.53,
+        "r2": 0.3567,
+        "bias": -41.356
+      },
+      "mae_skill_vs_persistence": 0.0022,
+      "mae_skill_vs_climatology": 0.6496
+    },
+    "spike_metrics": {
+      "ridge_forecast_ge_threshold": {
+        "n": 5066,
+        "positives": 2300,
+        "tp": 2185,
+        "fp": 154,
+        "fn": 115,
+        "tn": 2612,
+        "precision": 0.9342,
+        "recall": 0.95,
+        "f1": 0.942
+      },
+      "persistence_current_hour_ge_threshold": {
+        "n": 5066,
+        "positives": 2300,
+        "tp": 2153,
+        "fp": 143,
+        "fn": 147,
+        "tn": 2623,
+        "precision": 0.9377,
+        "recall": 0.9361,
+        "f1": 0.9369
+      }
+    }
+  },
+  "day_ahead": {
+    "horizon_hours": 24,
+    "split": {
+      "lambda_selection_train": "target hour before 2023-01-01 Asia/Karachi",
+      "lambda_selection_validation": "target hour in calendar year 2023",
+      "refit": "target hour before 2024-01-01 Asia/Karachi",
+      "test": "target hour on or after 2024-01-01 Asia/Karachi",
+      "train_rows_for_lambda": 15491,
+      "validation_rows": 5051,
+      "refit_rows": 20542,
+      "test_rows": 4953,
+      "test_first": "2024-01-01T00:00:00+05:00",
+      "test_last": "2025-02-18T18:00:00+05:00"
+    },
+    "features": [
+      "pm25",
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag24",
+      "roll24",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "dow"
+    ],
+    "selected_lambda": 100.0,
+    "lambda_selection": [
+      {
+        "lambda": 0.1,
+        "n": 5051,
+        "mae": 45.803,
+        "rmse": 74.0,
+        "r2": 0.6412,
+        "bias": -3.36
+      },
+      {
+        "lambda": 1.0,
+        "n": 5051,
+        "mae": 45.802,
+        "rmse": 74.0,
+        "r2": 0.6412,
+        "bias": -3.36
+      },
+      {
+        "lambda": 10.0,
+        "n": 5051,
+        "mae": 45.798,
+        "rmse": 73.999,
+        "r2": 0.6412,
+        "bias": -3.354
+      },
+      {
+        "lambda": 100.0,
+        "n": 5051,
+        "mae": 45.757,
+        "rmse": 73.995,
+        "r2": 0.6413,
+        "bias": -3.299
+      }
+    ],
+    "weights": {
+      "intercept": 37.577428,
+      "pm25": 0.269287,
+      "lag1": 0.032077,
+      "lag2": 0.048797,
+      "lag3": 0.0427,
+      "lag24": 0.129796,
+      "roll24": 0.20315,
+      "hour_sin": 12.166689,
+      "hour_cos": 9.206276,
+      "month_sin": 2.771916,
+      "month_cos": 27.081037,
+      "dow": -1.231111
+    },
+    "test_metrics": {
+      "ridge": {
+        "n": 4953,
+        "mae": 54.147,
+        "rmse": 83.755,
+        "r2": 0.5955,
+        "bias": -2.519
+      },
+      "persistence": {
+        "n": 4953,
+        "mae": 60.985,
+        "rmse": 97.802,
+        "r2": 0.4484,
+        "bias": 0.272
+      },
+      "seasonal_naive_same_hour_yesterday": {
+        "n": 4953,
+        "mae": 60.985,
+        "rmse": 97.802,
+        "r2": 0.4484,
+        "bias": 0.272
+      },
+      "month_hour_climatology": {
+        "n": 4953,
+        "mae": 66.769,
+        "rmse": 106.151,
+        "r2": 0.3502,
+        "bias": -39.953
+      },
+      "mae_skill_vs_persistence": 0.1121,
+      "mae_skill_vs_climatology": 0.189
+    },
+    "spike_metrics": {
+      "ridge_forecast_ge_threshold": {
+        "n": 4953,
+        "positives": 2306,
+        "tp": 2079,
+        "fp": 409,
+        "fn": 227,
+        "tn": 2238,
+        "precision": 0.8356,
+        "recall": 0.9016,
+        "f1": 0.8673
+      },
+      "persistence_current_hour_ge_threshold": {
+        "n": 4953,
+        "positives": 2306,
+        "tp": 1931,
+        "fp": 321,
+        "fn": 375,
+        "tn": 2326,
+        "precision": 0.8575,
+        "recall": 0.8374,
+        "f1": 0.8473
+      }
+    }
+  }
+}
