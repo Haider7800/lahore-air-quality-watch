@@ -4,6 +4,8 @@ This site shows measured PM2.5 for Pakistani places that have monitors. It inclu
 
 Built by Hafiz Haider Ali ([@Haider7800](https://github.com/Haider7800)), BS AI student and AI Engineer.
 
+**Live demo:** [lahore-air-quality-watch.vercel.app](https://lahore-air-quality-watch.vercel.app)
+
 ## The problem
 
 Lahore’s fine-particle pollution changes by hour and by season. Many Pakistani towns have no public monitor. This app reads real monitor files and shows only the places those files cover. If a village or town has no monitor, the app leaves it out. It does not invent a reading for that place.
