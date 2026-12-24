@@ -36,3 +36,11 @@ test("page includes the location browser and labelled charts", () => {
   assert.match(html, /WHO 2021 24-hour guideline/);
   assert.match(html, /no monitor/);
 });
+
+test("page includes the latest reported readings panel", () => {
+  assert.match(html, /id="latest"/);
+  assert.match(html, /id="live-table"/);
+  assert.match(html, /latest reported readings, not a continuous second-by-second stream/i);
+  assert.match(html, /AirGradient/);
+  assert.match(html, /No reading is invented or filled in/);
+});

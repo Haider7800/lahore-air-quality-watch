@@ -20,6 +20,7 @@
     <header class="topbar">
       <a class="brand" href="#overview">Lahore Air Quality Watch</a>
       <nav>
+        <a href="#latest">Latest</a>
         <a href="#places">Places</a>
         <a href="#lahore">Lahore</a>
         <a href="#timing">Timing</a>
@@ -32,13 +33,54 @@
 
     <main>
       <section id="overview" class="hero">
-        <p class="eyebrow">Measured air quality · OpenAQ archive</p>
+        <p class="eyebrow">Measured air quality · latest reports and OpenAQ archive</p>
         <h1>Air quality where Pakistan actually has monitors.</h1>
         <p class="lede" id="hero-lede">Loading measured series…</p>
         <div class="stat-grid" id="hero-stats"></div>
         <p class="note" id="coverage-note">
           This site shows only places with real monitor measurements. A city, town, or village with no monitor is left out. No reading is invented or filled in for an unmonitored place.
         </p>
+        <p class="note">The latest reported PM2.5 readings load when this page opens. They are listed in the next section, with the time each monitor measured them.</p>
+      </section>
+
+      <section id="latest" class="panel">
+        <div class="section-head">
+          <h2>Latest reported PM2.5</h2>
+          <p>
+            When this page opens, it loads the latest validated outdoor PM2.5 reading from each reporting monitor in AirGradient’s public Pakistan export. Each row is one monitor’s latest reported value and the time that monitor measured it. These are the latest reported readings, not a continuous second-by-second stream. A city, town, or village with no reporting monitor is left out. No reading is invented or filled in.
+          </p>
+        </div>
+        <p class="note" id="live-status" data-state="loading">Loading the latest reported readings…</p>
+        <div class="stat-grid" id="live-stats"></div>
+        <p class="note" id="live-attribution"></p>
+        <div class="live-controls">
+          <label>
+            Search latest monitors
+            <input id="live-search" type="search" placeholder="Lahore, Gulberg, contributor…" />
+          </label>
+          <label>
+            Show
+            <select id="live-scope">
+              <option value="all">All reporting monitors in Pakistan</option>
+              <option value="lahore">Lahore area only</option>
+            </select>
+          </label>
+        </div>
+        <p class="note" id="live-count"></p>
+        <div class="table-wrap">
+          <table id="live-table">
+            <thead>
+              <tr>
+                <th>Monitor</th>
+                <th>PM2.5</th>
+                <th>Measured</th>
+                <th class="live-extra">Source</th>
+                <th class="live-extra">Licence</th>
+              </tr>
+            </thead>
+            <tbody id="live-table-body"></tbody>
+          </table>
+        </div>
       </section>
 
       <section id="places" class="panel">
@@ -222,7 +264,10 @@
         · BS AI student, AI Engineer
       </p>
       <p>
-        Measurements from the OpenAQ public archive. Provider licences are listed in the coverage table and in DATASETS.md. Code is MIT licensed.
+        Historical measurements from the OpenAQ public archive. Latest reported readings from
+        <a href="https://www.airgradient.com">AirGradient</a>
+        (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> where that licence is listed; other rows keep the licence named in the live table).
+        Provider licences are listed in the coverage table and in DATASETS.md. Code is MIT licensed.
         Map outline: geoBoundaries, OpenStreetMap contributors, ODbL.
       </p>
     </footer>
