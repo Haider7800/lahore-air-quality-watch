@@ -165,7 +165,16 @@ async function selectStation(locationId) {
   const station = locations.find((row) => row.location_id === locationId);
   if (!station) return;
   renderLocationList();
-  const series = await loadJson(`/data/series/${locationId}.json`);
+  let series;
+  try {
+    series = await loadJson(`/data/series/${locationId}.json`);
+  } catch (err) {
+    // Deployments that ship the combined bundle instead of one file per monitor.
+    if (!window.__seriesBundle) window.__seriesBundle = loadJson("/data/series_bundle.json");
+    const bundle = await window.__seriesBundle;
+    series = bundle[String(locationId)];
+    if (!series) throw err;
+  }
   const moved = station.moved
     ? " This location ID changed coordinates by more than 40 km during its record, so the place label uses the latest coordinates."
     : "";
